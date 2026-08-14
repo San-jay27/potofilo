@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Sanjay K</title>
+
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* ==================== CSS RESET & VARIABLES ==================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-dark: #0a0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1b253b;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --radius: 12px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ==================== LAYOUT UTILS ==================== */
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-bottom: 2.5rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 40px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* ==================== NAVBAR ==================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(10, 14, 23, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ==================== HERO SECTION ==================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .hero-tag {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-size: 3.25rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: -1px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #030712;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px var(--accent-glow);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-card);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Photo Frame */
+    .photo-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .photo-frame {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      padding: 6px;
+      background: var(--bg-card);
+      box-shadow: 0 0 40px var(--accent-glow);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    /* ==================== ACADEMICS & METRICS ==================== */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    .metric-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .metric-value {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-label {
+      font-weight: 600;
+      color: var(--text-main);
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ==================== SKILLS & INTERESTS ==================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: all 0.25s ease;
+    }
+
+    .skill-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(56, 189, 248, 0.4);
+      transform: translateY(-4px);
+    }
+
+    .skill-card h4 {
+      font-size: 1.15rem;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .skill-card h4 i {
+      color: var(--accent);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .tag.primary {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ==================== PROJECTS ==================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+    }
+
+    .project-card:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-header h3 {
+      font-size: 1.25rem;
+      color: var(--text-main);
+    }
+
+    .project-links a {
+      color: var(--text-muted);
+      margin-left: 0.75rem;
+      font-size: 1.1rem;
+      transition: color 0.2s;
+    }
+
+    .project-links a:hover {
+      color: var(--accent);
+    }
+
+    .project-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    /* ==================== CONTACT ==================== */
+    .contact-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .contact-wrapper p {
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+      font-size: 1.05rem;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: all 0.25s ease;
+      border: 1px solid var(--border-color);
+    }
+
+    .social-icon:hover {
+      background: var(--accent);
+      color: #030712;
+      transform: translateY(-3px);
+    }
+
+    /* ==================== FOOTER ==================== */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-subtitle {
+        margin: 0 auto 1.75rem;
+      }
+
+      .photo-wrapper {
+        order: -1;
+        margin-bottom: 1rem;
+      }
+
+      .photo-frame {
+        width: 200px;
+        height: 200px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">SANJAY<span>.DEV</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#academics">Academics</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO / ABOUT SECTION -->
+  <header id="about" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-tag">&lt;Software Engineer /&gt;</span>
+        <h1 class="hero-title">Hi, I'm Sanjay K.</h1>
+        <p class="hero-subtitle">
+          An aspiring software engineer focused on <strong>Java development</strong> and passionate about scalable systems in <strong>Cloud Computing</strong>.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-code"></i> View Projects</a>
+          <a href="#contact" class="btn btn-outline"><i class="fa-regular fa-envelope"></i> Contact Me</a>
+        </div>
+      </div>
+
+      <div class="photo-wrapper">
+        <div class="photo-frame">
+          <!-- PUT YOUR PHOTO FILE PATH HERE (e.g., "profile.jpg") -->
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=500&auto=format&fit=crop" alt="Profile Photo" id="profile-img" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ACADEMICS SECTION -->
+  <section id="academics">
+    <div class="container">
+      <h2 class="section-title">Academic Record</h2>
+      <div class="metrics-grid">
+        
+        <div class="metric-card">
+          <div class="metric-value">8.3</div>
+          <div class="metric-label">B.Tech / Degree CGPA</div>
+          <div class="metric-sub">Undergraduate Standing</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-value">350</div>
+          <div class="metric-label">12th Grade (HSC)</div>
+          <div class="metric-sub">Higher Secondary Board</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-value">411</div>
+          <div class="metric-label">10th Grade (SSLC)</div>
+          <div class="metric-sub">Secondary School Certificate</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS & INTERESTS SECTION -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Skills & Areas of Interest</h2>
+      <div class="skills-grid">
+
+        <div class="skill-card">
+          <h4><i class="fa-solid fa-code"></i> Programming Languages</h4>
+          <div class="skill-tags">
+            <span class="tag primary">Java (Core & OOPs)</span>
+            <span class="tag">SQL</span>
+            <span class="tag">C / C++</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h4><i class="fa-solid fa-cloud"></i> Area of Interest</h4>
+          <div class="skill-tags">
+            <span class="tag primary">Cloud Computing</span>
+            <span class="tag">Cloud Architecture</span>
+            <span class="tag">Virtualization</span>
+            <span class="tag">Server Management</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h4><i class="fa-solid fa-gears"></i> Core CS Fundamentals</h4>
+          <div class="skill-tags">
+            <span class="tag">Data Structures & Algorithms</span>
+            <span class="tag">DBMS</span>
+            <span class="tag">Operating Systems</span>
+            <span class="tag">Computer Networks</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h4><i class="fa-solid fa-screwdriver-wrench"></i> Developer Tools</h4>
+          <div class="skill-tags">
+            <span class="tag">Git & GitHub</span>
+            <span class="tag">VS Code</span>
+            <span class="tag">Linux CLI</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Projects</h2>
+      <div class="projects-grid">
+        
+        <!-- Project 1 -->
+        <div class="project-card">
+          <div>
+            <div class="project-header">
+              <h3>Java Cloud Storage Manager</h3>
+              <div class="project-links">
+                <a href="#" title="View Source"><i class="fa-brands fa-github"></i></a>
+                <a href="#" title="Live Demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              </div>
+            </div>
+            <p class="project-desc">
+              A Java-based application managing file uploads, downloads, and access permissions integrating cloud storage endpoints and database caching.
+            </p>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">Java</span>
+            <span class="tag">Cloud</span>
+            <span class="tag">SQL</span>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card">
+          <div>
+            <div class="project-header">
+              <h3>GeoChoke Simulation</h3>
+              <div class="project-links">
+                <a href="#" title="View Source"><i class="fa-brands fa-github"></i></a>
+                <a href="#" title="Live Demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              </div>
+            </div>
+            <p class="project-desc">
+              Supply chain simulation modeling traffic bottlenecks and disruption risk across critical maritime chokepoints.
+            </p>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">Java</span>
+            <span class="tag">Algorithms</span>
+            <span class="tag">Data Analysis</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-wrapper">
+        <h2 style="font-size: 2rem; margin-bottom: 0.75rem;">Get In Touch</h2>
+        <p>
+          Interested in discussing Cloud Computing, Java engineering, or potential roles? Feel free to reach out.
+        </p>
+        <a href="mailto:sanjay@example.com" class="btn btn-primary">
+          <i class="fa-regular fa-envelope"></i> Send an Email
+        </a>
+
+        <div class="social-links">
+          <a href="https://github.com" target="_blank" class="social-icon" title="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://linkedin.com" target="_blank" class="social-icon" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="mailto:sanjay@example.com" class="social-icon" title="Email"><i class="fa-solid fa-at"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Sanjay K. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- EMBEDDED JAVASCRIPT -->
+  <script>
+    // Update dynamic footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Scroll reveal animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.metric-card, .skill-card, .project-card, .contact-wrapper').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
